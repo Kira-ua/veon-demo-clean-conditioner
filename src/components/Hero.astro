@@ -1,0 +1,171 @@
+---
+import { Image } from "astro:assets";
+import CallButton from "./CallButton.astro";
+import Messengers from "./Messengers.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+import room from "../assets/photos/hero-room.jpg";
+import facade from "../assets/photos/hero-facade.jpg";
+import roof from "../assets/photos/hero-roof.jpg";
+
+const steps = [
+  { img: room, caption: "Кімната", alt: "Майстер вимірює температуру повітря з внутрішнього блока кондиціонера", eager: true },
+  { img: facade, caption: "Фасад", alt: "Майстер на страховці працює із зовнішнім блоком на фасаді багатоповерхівки", eager: false },
+  { img: roof, caption: "Дах", alt: "Майстер обслуговує промисловий зовнішній блок на даху", eager: false },
+];
+const p2 = contacts.phones[1];
+---
+<section id="hero" class="hero on-dark" data-rec="R-001,R-005,R-006,R-013,M-R004,M-R005" data-hero>
+  <div class="container hero__grid">
+    <h1 class="hero__title display">Обслуговування кондиціонерів у Києві на будь-якій висоті</h1>
+
+    <div class="hero__body">
+      <p class="hero__lede">Чистка, заправка, ремонт і монтаж. Виїжджаємо по всьому Києву, <span class="nowrap">{contacts.hours}</span>.</p>
+      <div class="hero__actions">
+        <CallButton tone="dark" class="hero__call" />
+        <div class="hero__alt">
+          <a class="hero__phone2" href={p2.href} data-rec="R-001">{p2.label}</a>
+          <Messengers />
+        </div>
+      </div>
+      <a class="hero__ask" href="#problem" data-rec="R-011">
+        <span>Що сталося з кондиціонером?</span>
+        <Icon name="arrow-down" />
+      </a>
+    </div>
+
+    <ol class="hero__steps" aria-label="Де ми працюємо">
+      {steps.map((s, i) => (
+        <li class={`hero__step hero__step--${i + 1}`}>
+          <figure>
+            <div class="hero__win">
+              <Image
+                src={s.img}
+                alt={s.alt}
+                widths={[200, 320, 480, 640]}
+                sizes="(min-width: 1024px) 15vw, 31vw"
+                format="webp"
+                quality={78}
+                loading={s.eager ? "eager" : "lazy"}
+                fetchpriority={s.eager ? "high" : "auto"}
+              />
+            </div>
+            <figcaption>{s.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: calc(var(--header-h) + var(--s-4));
+    padding-bottom: var(--s-4);
+    overflow: clip;
+  }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+  .hero__title {
+    font-size: min(var(--fs-h1), 9.6vw);
+    font-stretch: 80%;
+    max-width: 16ch;
+    color: var(--color-on-dark);
+  }
+  .nowrap { white-space: nowrap; }
+  @media (min-width: 600px) { .hero__title { font-size: var(--fs-h1); font-stretch: var(--wdth-wide); } }
+  .hero__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); min-width: 0; }
+  .hero__lede { font-size: var(--fs-18); max-width: 40ch; color: var(--color-on-dark); }
+  .hero__actions { display: grid; gap: var(--s-2); }
+  :global(.hero__call) { width: 100%; }
+  .hero__alt { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); flex-wrap: wrap; }
+  .hero__phone2 {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-weight: 700; font-size: var(--fs-18); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em;
+    color: var(--color-on-dark);
+  }
+  .hero__phone2:hover { color: var(--color-accent-dark); text-decoration-thickness: 2px; }
+  .hero__ask {
+    display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; justify-self: start;
+    color: var(--color-accent-dark); font-weight: 700; text-decoration: none;
+  }
+  .hero__ask span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .hero__ask svg { width: 1.25rem; height: 1.25rem; transition: transform var(--dur-fast) var(--ease-out); }
+  .hero__ask:hover span { text-decoration-thickness: 2px; }
+  .hero__ask:hover svg { transform: translateY(3px); }
+
+  /* Steps: three windows rising from the room to the roof */
+  .hero__steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 0.75rem;
+    margin-top: var(--s-2);
+  }
+  .hero__step figure { margin: 0; display: grid; gap: 0.5rem; }
+  .hero__win { overflow: hidden; border-radius: var(--radius-photo); background: var(--color-ink-raised); }
+  .hero__win img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__step--1 .hero__win { height: 160px; }
+  .hero__step--2 .hero__win { height: 210px; }
+  .hero__step--3 .hero__win { height: 260px; }
+  .hero__step figcaption { font-size: var(--fs-14); color: var(--color-on-dark-muted); }
+
+  @media (min-width: 768px) {
+    .hero__actions { grid-auto-flow: column; justify-content: start; align-items: center; gap: var(--s-3); }
+    :global(.hero__call) { width: auto; }
+    .hero__alt { justify-content: start; }
+    .hero__step--1 .hero__win { height: 220px; }
+    .hero__step--2 .hero__win { height: 300px; }
+    .hero__step--3 .hero__win { height: 380px; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      min-height: 88svh;
+      display: flex;
+      padding-top: calc(var(--header-h) + var(--s-6));
+      padding-bottom: var(--s-6);
+    }
+    .hero__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto 1fr;
+      column-gap: var(--gutter);
+      row-gap: var(--s-6);
+      align-content: stretch;
+    }
+    .hero__title { grid-column: 1 / span 10; grid-row: 1; max-width: none; font-size: min(var(--fs-h1), 6vw); position: relative; z-index: 1; }
+    .hero__body { grid-column: 1 / span 5; grid-row: 2; align-self: end; gap: var(--s-4); }
+    .hero__lede { font-size: var(--fs-22); }
+    .hero__actions { grid-auto-flow: row; justify-items: start; gap: var(--s-1); }
+    .hero__steps {
+      grid-column: 7 / -1;
+      grid-row: 1 / 3;
+      align-self: end;
+      gap: var(--gutter);
+      margin-top: 0;
+    }
+    .hero__step--1 .hero__win { height: clamp(180px, 28svh, 260px); }
+    .hero__step--2 .hero__win { height: clamp(260px, 42svh, 400px); }
+    .hero__step--3 .hero__win { height: clamp(340px, 58svh, 560px); }
+  }
+
+  /* Motion 1: windows rise into their steps (clip-path + translate). Text is never hidden. */
+  @keyframes rise {
+    from { clip-path: inset(100% 0 0 0); transform: translateY(24px); }
+    to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+  }
+  @keyframes rise-sm {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  :global(.js) .hero__win { animation: rise-sm 450ms var(--ease-out) both; }
+  :global(.js) .hero__step--2 .hero__win { animation-delay: 120ms; }
+  :global(.js) .hero__step--3 .hero__win { animation-delay: 240ms; }
+  @media (min-width: 768px) {
+    :global(.js) .hero__win { animation-name: rise; animation-duration: 700ms; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .hero__win { animation: none; }
+    .hero__ask:hover svg { transform: none; }
+  }
+</style>

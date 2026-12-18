@@ -1,0 +1,65 @@
+---
+// «Контакти»: last chance to call and «is this a real company» (С5).
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, FUTURE } from "../data/site";
+---
+<Section id="contacts" rec="R-001,R-005" class="section contacts">
+  <div class="container contacts__grid">
+    <div class="contacts__main">
+      <h2 class="h2">Дзвоніть з 8:00 до 21:00 без вихідних</h2>
+      <ul class="contacts__phones">
+        {contacts.phones.map((p) => <li><a href={p.href} data-rec="R-001" data-call>{p.label}</a>{" "}</li>)}
+      </ul>
+      <CallButton />
+      <ul class="contacts__links" data-rec="R-005,M-R005">
+        <li><a class="contacts__link" href={contacts.telegram.href} rel="noopener"><Icon name="telegram" /><span>{contacts.telegram.label}</span></a></li>
+        <li><a class="contacts__link" href={contacts.viber.href}><Icon name="viber" /><span>{contacts.viber.label}</span></a></li>
+        <li><a class="contacts__link" href={contacts.email.href}><Icon name="mail" /><span>{contacts.email.label}</span></a></li>
+      </ul>
+    </div>
+    <dl class="contacts__facts">
+      <div><dt>Графік</dt><dd>{contacts.hours}, без вихідних</dd></div>
+      <div><dt>Адреса</dt><dd><a class="contacts__map" href={contacts.mapUrl} target="_blank" rel="noopener">{contacts.address}<span class="visually-hidden"> (відкрити на карті, нова вкладка)</span></a></dd></div>
+      <div><dt>Де працюємо</dt><dd>По всьому Києву: Позняки, Троєщина, Оболонь та інші райони</dd></div>
+      <div><dt>Досвід</dt><dd>Понад 10 років</dd></div>
+      <div class="contacts__about"><FutureLink note={FUTURE}>Про компанію</FutureLink></div>
+    </dl>
+  </div>
+</Section>
+
+<style>
+  .contacts__map { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; display: inline-block; padding-block: 0.5rem; }
+  .contacts__map:hover { color: var(--color-link); }
+  .contacts__map:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .contacts__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .contacts__main { display: grid; gap: var(--s-4); justify-items: start; align-content: start; }
+  .contacts__phones { list-style: none; display: grid; gap: 0.25rem; }
+  .contacts__phones a {
+    display: inline-flex; align-items: center; min-height: 48px;
+    font-family: var(--font-display); font-stretch: var(--wdth-narrow); font-weight: 600;
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); line-height: 1.05; text-decoration: none; color: var(--color-ink);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .contacts__phones a:hover { color: var(--color-link); }
+  .contacts__links { list-style: none; display: grid; gap: 0.25rem; }
+  .contacts__link {
+    display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px;
+    color: var(--color-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  .contacts__link svg { width: 1.375rem; height: 1.375rem; flex: none; color: var(--color-ink); }
+  .contacts__link:hover { color: var(--color-ink); text-decoration-thickness: 2px; }
+  .contacts__facts { margin: 0; display: grid; gap: var(--s-3); align-content: start; }
+  .contacts__facts div { display: grid; gap: 0.25rem; padding-top: var(--s-2); border-top: 1px solid var(--color-line); }
+  .contacts__facts dt { font-size: var(--fs-14); font-weight: 700; color: var(--color-muted); }
+  .contacts__facts dd { margin: 0; font-size: var(--fs-18); }
+  .contacts__about { border-top: 0 !important; padding-top: 0 !important; }
+  @media (min-width: 1024px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .contacts__main { grid-column: 1 / span 6; }
+    .contacts__facts { grid-column: 8 / -1; padding-top: var(--s-2); }
+  }
+</style>

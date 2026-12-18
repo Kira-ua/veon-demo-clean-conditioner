@@ -1,0 +1,48 @@
+---
+// «Траса» (≥1200 px): the split-system path as a side navigation. Shown only with scripting (it is an enhancement; the header holds the same anchors).
+import { trace } from "../data/site";
+---
+<nav class="trace" aria-label="Шлях сторінкою" data-trace>
+  <ol>
+    {trace.map((t) => <li><a href={`#${t.id}`} data-trace-link={t.id}>{t.label}</a></li>)}
+  </ol>
+  <span class="trace__dot" aria-hidden="true" data-trace-dot></span>
+</nav>
+<style>
+  .trace { display: none; }
+  @media (min-width: 1200px) {
+    :global(.js) .trace {
+      display: block;
+      position: fixed;
+      left: var(--s-3);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      width: calc(var(--trace-w) - var(--s-4) - var(--s-1));
+      color: var(--color-muted);
+      transition: opacity var(--dur-ui) var(--ease-out);
+    }
+    :global(.js) .trace.is-hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+    .trace[data-tone="dark"] { color: var(--color-on-dark-muted); }
+    .trace ol { list-style: none; position: relative; padding-left: 1.25rem; border-left: 2px solid var(--color-line); display: grid; }
+    .trace[data-tone="dark"] ol { border-left-color: var(--color-line-dark); }
+    .trace a {
+      display: flex; align-items: center; min-height: 32px;
+      font-size: var(--fs-14); line-height: 1.2; white-space: nowrap; text-decoration: none; color: inherit;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+    .trace a:hover, .trace a[aria-current="true"] { color: var(--color-ink); }
+    .trace[data-tone="dark"] a:hover, .trace[data-tone="dark"] a[aria-current="true"] { color: var(--color-on-dark); }
+    .trace a[aria-current="true"] { font-weight: 700; }
+    .trace a:focus-visible { outline-color: var(--color-accent); }
+    .trace__dot {
+      position: absolute; left: -5px; top: 0;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--color-accent);
+      transform: translateY(var(--dot-y, 12px));
+      transition: transform 300ms var(--ease-out);
+    }
+    .trace[data-tone="dark"] .trace__dot { background: var(--color-accent-dark); }
+  }
+  @media (prefers-reduced-motion: reduce) { .trace__dot { transition: none; } }
+</style>

@@ -1,0 +1,14 @@
+---
+// Telegram and Viber next to the phone (R-005).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<span class:list={["messengers", cls]} data-rec="R-005">
+  <a class="icon-link" href={contacts.telegram.href} aria-label={`Написати в ${contacts.telegram.label}`} rel="noopener"><Icon name="telegram" /></a>
+  <a class="icon-link" href={contacts.viber.href} aria-label={`Написати у ${contacts.viber.label}`}><Icon name="viber" /></a>
+</span>
+<style>
+  .messengers { display: inline-flex; gap: 0.25rem; align-items: center; }
+</style>

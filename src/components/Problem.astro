@@ -1,0 +1,152 @@
+---
+// Helper «Що з кондиціонером?» (R-011): symptom → service → facts → call. Client-side only, nothing is sent.
+// Without scripting: a plain list of all five answers.
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { FUTURE } from "../data/site";
+
+const items = [
+  {
+    id: "smell",
+    symptom: "Неприємний запах",
+    service: "Чистка",
+    facts: [
+      "Запах або давно не чистили — час на чистку.",
+      "Чистимо фільтри, теплообмінник і дренаж, дезінфікуємо сертифікованими засобами.",
+      "Миємо апаратом Karcher під тиском, без парогенератора.",
+      "Обслуговування — відразу після замовлення.",
+    ],
+  },
+  {
+    id: "cold",
+    symptom: "Погано холодить",
+    service: "Заправка або діагностика",
+    facts: [
+      "Заправляємо фреоном R22, R407, R410 або R32 — тим, який рекомендує виробник.",
+      "Якщо справа не у фреоні, шукаємо поломку. Ціну ремонту називаємо після діагностики.",
+    ],
+  },
+  {
+    id: "leak",
+    symptom: "Тече вода",
+    service: "Ремонт дренажу",
+    facts: [
+      "Перевіряємо й відновлюємо дренаж.",
+      "Допомагаємо в день звернення.",
+      "Гарантія на ремонт — від 1 до 3 місяців або до кінця сезону.",
+    ],
+  },
+  {
+    id: "dead",
+    symptom: "Не вмикається, шумить",
+    service: "Ремонт",
+    facts: [
+      "Компресор, вентилятор і турбіна, електрика, реле, міжблочний кабель, витоки фреону.",
+      "Допомагаємо в день звернення, ціну називаємо після діагностики.",
+    ],
+  },
+  {
+    id: "mount",
+    symptom: "Встановити або зняти",
+    service: "Встановлення і демонтаж",
+    facts: [
+      "Настінні, мобільні, касетні, стельові та парапетні кондиціонери — орієнтовно за 2–4 години.",
+      "Траса — від 3 метрів, за потреби ховаємо її в штробу.",
+    ],
+  },
+];
+---
+<Section id="problem" rec="R-011" class="section problem">
+  <div class="container">
+    <div class="problem__head">
+      <h2 class="h2">Що сталося з кондиціонером?</h2>
+      <p class="lede muted">Оберіть, що бачите або чуєте, — підкажемо, яка послуга потрібна і що знадобиться для дзвінка.</p>
+    </div>
+
+    <div class="helper" data-helper>
+      {items.map((it, i) => (
+        <>
+          <h3 class="helper__q" style={`--row:${i + 1}`}>
+            <button class="helper__btn" type="button" id={`q-${it.id}`} aria-expanded="false" aria-controls={`a-${it.id}`} data-symptom>
+              {it.symptom}
+            </button>
+          </h3>
+          <div class="helper__a" id={`a-${it.id}`} role="region" aria-labelledby={`q-${it.id}`}>
+            <p class="helper__service">{it.service}</p>
+            <ul class="helper__facts">
+              {it.facts.map((f) => <li>{f}</li>)}
+            </ul>
+            <div class="helper__actions">
+              <CallButton size="md" rec="R-001,R-011" />
+              <FutureLink note={FUTURE}>Детальніше про послугу</FutureLink>
+            </div>
+          </div>
+        </>
+      ))}
+    </div>
+  </div>
+</Section>
+
+<style>
+  .problem__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+  .helper { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
+  .helper__q { font: inherit; }
+  .helper__btn {
+    position: relative;
+    display: flex; align-items: center; width: 100%; min-height: 64px;
+    padding: 1rem 1rem 1rem 1.25rem;
+    border: 0; border-radius: var(--radius);
+    background: transparent; text-align: start; cursor: pointer;
+    font-family: var(--font-display); font-stretch: 100%; font-weight: 700;
+    font-size: var(--fs-22); line-height: 1.15; color: var(--color-ink);
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  @media (max-width: 599px) { .helper__btn { font-family: var(--font-body); font-stretch: 100%; font-size: var(--fs-18); } }
+  .helper__btn::before {
+    content: ""; position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem; width: 4px;
+    background: var(--color-accent); border-radius: 2px;
+    transform: scaleY(0); transform-origin: top;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+  .helper__btn:hover { background: var(--color-surface); }
+  .helper__btn[aria-expanded="true"] { background: var(--color-surface); }
+  .helper__btn[aria-expanded="true"]::before { transform: scaleY(1); }
+  .helper__btn.is-pressed { transform: scale(.99); }
+
+  .helper__a {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    padding: var(--s-3);
+    display: grid; gap: var(--s-2); align-content: start;
+    margin-bottom: var(--s-2);
+  }
+  .helper__a[hidden] { display: none; }
+  .helper__a.is-in { animation: answer-in var(--dur-ui) var(--ease-out); }
+  @keyframes answer-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .helper__service {
+    font-family: var(--font-display); font-stretch: var(--wdth-wide); font-weight: 700;
+    font-size: var(--fs-28); line-height: var(--lh-display);
+  }
+  .helper__facts { display: grid; gap: 0.5rem; padding-left: 1.1em; max-width: 60ch; }
+  .helper__facts li::marker { color: var(--color-muted); }
+  .helper__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); margin-top: var(--s-1); }
+
+  /* Without scripting the buttons are headings of a list; nothing is hidden */
+  :global(html:not(.js)) .helper__btn { cursor: default; padding-left: 0; }
+  :global(html:not(.js)) .helper__btn::before { display: none; }
+
+  @media (min-width: 900px) {
+    .helper__btn { font-size: clamp(1.375rem, 0.5rem + 1.5vw, 1.75rem); min-height: 72px; }
+    .helper.is-enhanced { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s-6); row-gap: var(--s-1); align-items: start; }
+    .helper.is-enhanced .helper__q { grid-column: 1; grid-row: var(--row); }
+    .helper.is-enhanced .helper__a { grid-column: 2; grid-row: 1 / span 6; margin-bottom: 0; padding: var(--s-4); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .helper__a.is-in { animation: none; }
+    @media (max-width: 599px) { .helper__btn { font-family: var(--font-body); font-stretch: 100%; font-size: var(--fs-18); } }
+  .helper__btn::before { transition: none; }
+    .helper__btn.is-pressed { transform: none; }
+  }
+</style>

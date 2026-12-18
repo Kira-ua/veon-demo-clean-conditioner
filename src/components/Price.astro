@@ -1,0 +1,74 @@
+---
+// «Як формується ціна» — honest, no invented prices (R-003, C-005). Publishing prices is a client decision (R-004).
+// Right column: a real work photo at height, it illustrates point 3 «Поверх або висоту».
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import height from "../assets/photos/svc-refill.jpg";
+const ask = [
+  "Марку кондиціонера",
+  "Тип блока: настінний, касетний, стельовий чи інший",
+  "Поверх або висоту, де стоїть зовнішній блок",
+  "Що сталося або що потрібно зробити",
+];
+---
+<Section id="price" rec="R-003" class="section price">
+  <div class="container price__wrap">
+    <div class="price__text">
+      <h2 class="h2">Як формується ціна</h2>
+      <p class="price__lead">Вартість чистки, заправки й монтажу називаємо по телефону. Ремонт — після діагностики.</p>
+      <div class="price__ask">
+        <h3>Що сказати, коли дзвоните</h3>
+        <ol>
+          {ask.map((a) => <li>{a}</li>)}
+        </ol>
+      </div>
+      <CallButton />
+    </div>
+    <figure class="price__photo">
+      <Image
+        src={height}
+        alt="Балон фреону R22 на технічному балконі високого поверху, вздовж стіни ряд зовнішніх блоків"
+        widths={[360, 560, 800]}
+        sizes="(min-width: 1024px) 34vw, 100vw"
+        format="webp"
+        quality={74}
+        loading="lazy"
+      />
+      <figcaption>Заправка на технічному балконі високого поверху. Працюємо на будь-якій висоті.</figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .price { border-top: 1px solid var(--color-line); }
+  .price__wrap { display: grid; gap: var(--s-6); }
+  .price__text { display: grid; gap: var(--s-4); justify-items: start; min-width: 0; }
+  .price__lead {
+    font-size: clamp(1.375rem, 1rem + 1.4vw, 1.75rem); line-height: 1.35; font-weight: 600; max-width: 34ch; font-variant-numeric: tabular-nums;
+  }
+  .price__ask { display: grid; gap: var(--s-2); width: 100%; max-width: 46rem; }
+  .price__ask h3 { font-size: var(--fs-18); font-weight: 700; }
+  .price__ask ol { list-style: none; counter-reset: ask; display: grid; }
+  .price__ask li {
+    counter-increment: ask;
+    display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: baseline;
+    padding-block: 0.875rem; border-top: 1px solid var(--color-line);
+  }
+  .price__ask li::before {
+    content: counter(ask);
+    font-family: var(--font-display); font-stretch: var(--wdth-narrow); font-weight: 600; font-size: var(--fs-22);
+    color: var(--color-muted);
+  }
+  .price__photo { margin: 0; display: grid; gap: var(--s-1); min-width: 0; max-width: 32rem; }
+  .price__photo :global(img) {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+    border-radius: var(--radius-photo);
+  }
+  .price__photo figcaption { font-size: var(--fs-14); color: var(--color-muted); max-width: 44ch; }
+  @media (min-width: 1024px) {
+    .price__wrap { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .price__text { grid-column: 1 / span 7; }
+    .price__photo { grid-column: 9 / -1; max-width: none; }
+  }
+</style>

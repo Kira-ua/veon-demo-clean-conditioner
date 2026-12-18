@@ -1,0 +1,13 @@
+---
+// Main action of the site: a call to the first number (C-012 / ux §1).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+interface Props { tone?: "light" | "dark"; size?: "lg" | "md"; number?: boolean; rec?: string; class?: string; label?: string; }
+const { tone = "light", size = "lg", number = true, rec = "R-001", class: cls, label = "Подзвонити" } = Astro.props;
+const phone = contacts.phones[0];
+---
+<a href={phone.href} class:list={["btn", size === "lg" && "btn--lg", tone === "dark" && "btn--ice", cls]} data-rec={rec} data-call>
+  <Icon name="phone" />
+  <span>{label}</span>
+  {number && <><span class="btn__sep" aria-hidden="true"></span><span class="btn__num">{phone.label}</span></>}
+</a>

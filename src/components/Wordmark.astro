@@ -1,0 +1,27 @@
+---
+// Pictogram from the client's logo (C-001) + readable brand name (I-003, R-006). Always leads to the top of the page.
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<a href="#top" class:list={["wm", cls]} aria-label="Clean Conditioner — на початок сторінки">
+  <span class="wm__mark" aria-hidden="true"></span>
+  <span class="wm__name" aria-hidden="true"><span>Clean</span> <span>Conditioner</span></span>
+</a>
+<style>
+  .wm { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 44px; text-decoration: none; color: inherit; flex: none; }
+  .wm__mark {
+    width: 2.5rem; height: 1.3rem; flex: none;
+    background: var(--color-accent-dark);
+    -webkit-mask: url("/brand-mark.png") center / contain no-repeat;
+    mask: url("/brand-mark.png") center / contain no-repeat;
+  }
+  :global(.is-solid) .wm__mark { background: var(--color-accent); }
+  .wm__name {
+    font-family: var(--font-display); font-weight: 700; font-stretch: 125%;
+    font-size: 1.0625rem; line-height: 1; letter-spacing: -0.01em; white-space: nowrap;
+  }
+  .wm__name { font-size: 0.9375rem; font-stretch: 110%; }
+  .wm { gap: 0.5rem; }
+  @media (max-width: 379px) { .wm__name > span { display: block; } .wm__name { line-height: 1.05; } }
+  @media (min-width: 768px) { .wm { gap: 0.625rem; } .wm__name { font-size: 1.25rem; font-stretch: 125%; } .wm__mark { width: 2.9rem; height: 1.5rem; } }
+</style>

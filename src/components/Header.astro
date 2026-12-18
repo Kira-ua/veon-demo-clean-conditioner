@@ -1,0 +1,135 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import Messengers from "./Messengers.astro";
+import Wordmark from "./Wordmark.astro";
+import { contacts, nav, FUTURE } from "../data/site";
+const [p1, p2] = contacts.phones;
+---
+<header class="hdr" data-header data-rec="R-006">
+  <div class="container hdr__bar">
+    <Wordmark class="hdr__brand" />
+    <nav class="hdr__nav" aria-label="Головне меню">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__actions">
+      <a class="hdr__phone" href={p1.href} data-rec="R-001">{p1.label}</a>
+      <a class="btn hdr__call" href={p1.href} data-rec="R-001" data-call><Icon name="phone" /><span>Подзвонити</span></a>
+      <FutureLink class="hdr__lang" note={FUTURE}><span lang="ru">RU</span></FutureLink>
+      <a class="hdr__icon hdr__icon--call" href={p1.href} aria-label={`Подзвонити ${p1.label}`} data-rec="R-001" data-call><Icon name="phone" /></a>
+      <button class="hdr__icon hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>
+        <Icon name="menu" /><span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu on-dark" id="menu" hidden data-menu>
+  <div class="container menu__top">
+    <Wordmark />
+    <button class="hdr__icon" type="button" data-menu-close><Icon name="close" /><span class="visually-hidden">Закрити меню</span></button>
+  </div>
+  <nav class="container menu__nav" aria-label="Меню">
+    <ul>
+      {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+    </ul>
+  </nav>
+  <div class="container menu__contacts">
+    <a class="menu__phone" href={p1.href} data-rec="R-001">{p1.label}</a>
+    <a class="menu__phone" href={p2.href} data-rec="R-001">{p2.label}</a>
+    <div class="menu__row">
+      <Messengers />
+      <a class="link" href={contacts.email.href}>{contacts.email.label}</a>
+    </div>
+    <p class="muted">{contacts.hours}</p>
+  </div>
+</div>
+
+<style>
+  .hdr {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    height: var(--header-h);
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+    border-bottom: 1px solid transparent;
+    transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), border-color var(--dur-ui) var(--ease-out);
+  }
+  .hdr.is-solid { background: var(--color-bg); color: var(--color-ink); border-bottom-color: var(--color-line); }
+  .hdr :global(:focus-visible) { outline-color: var(--color-accent-dark); }
+  .hdr.is-solid :global(:focus-visible) { outline-color: var(--color-ink); }
+  .hdr__bar { height: 100%; display: flex; align-items: center; gap: var(--s-1); }
+  @media (min-width: 768px) { .hdr__bar { gap: var(--s-3); } }
+  .hdr__nav { display: none; margin-inline: auto; }
+  .hdr__nav ul { display: flex; gap: 1.25rem; list-style: none; }
+  .hdr__nav a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: 0.9375rem; font-weight: 600; text-decoration: none;
+    text-decoration: underline 1px transparent; text-underline-offset: 0.35em;
+    transition: text-decoration-color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__nav a:hover { text-decoration-color: currentColor; }
+  .hdr__actions { display: flex; align-items: center; gap: var(--s-1); margin-inline-start: auto; }
+  .hdr__nav + .hdr__actions { margin-inline-start: 0; }
+  .hdr__phone { display: none; font-weight: 700; text-decoration: none; white-space: nowrap; min-height: 44px; align-items: center; padding-inline: 0.25rem; }
+  .hdr__phone:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .hdr__call { display: none; }
+  .hdr:not(.is-solid) .hdr__call { background: var(--color-accent-dark); color: var(--color-ink); }
+  .hdr:not(.is-solid) .hdr__call:hover { background: var(--color-accent-dark-hover); }
+  .hdr :global(.hdr__lang) { display: none; color: inherit; font-size: var(--fs-14); font-weight: 700; padding-inline: 0.25rem; }
+  .hdr :global(.hdr__lang .future-link__note) { left: auto; right: 0; }
+  .hdr__icon {
+    display: inline-grid; place-items: center; width: 44px; height: 44px;
+    border: 0; border-radius: var(--radius); background: transparent; color: inherit; cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .hdr__icon:hover { background: var(--color-ink-raised); }
+  .hdr.is-solid .hdr__icon:hover { background: var(--color-line); }
+  .hdr__icon.is-pressed { transform: scale(.96); }
+  .hdr__icon--call { background: var(--color-accent-dark); color: var(--color-ink); border-radius: 50%; }
+  .hdr__icon--call:hover { background: var(--color-accent-dark-hover); }
+  .hdr.is-solid .hdr__icon--call { background: var(--color-accent); color: var(--color-accent-ink); }
+  .hdr.is-solid .hdr__icon--call:hover { background: var(--color-link); }
+  .hdr__burger { display: none; }
+  :global(.js) .hdr__burger { display: inline-grid; }
+
+  @media (min-width: 768px) {
+    .hdr__phone { display: inline-flex; }
+    .hdr__icon--call { display: none; }
+    .hdr__call { display: inline-flex; }
+  }
+  @media (min-width: 1200px) {
+    .hdr__nav { display: block; }
+    :global(.js) .hdr__burger { display: none; }
+    .hdr :global(.hdr__lang) { display: inline-flex; }
+  }
+  @media (min-width: 1200px) and (max-width: 1359px) {
+    .hdr__phone { display: none; }
+  }
+
+  /* Full-screen menu (phone / tablet) */
+  .menu {
+    position: fixed; inset: 0; z-index: 60; overflow-y: auto;
+    display: flex; flex-direction: column; gap: var(--s-4);
+    padding-bottom: var(--s-6);
+  }
+  .menu[hidden] { display: none; }
+  .menu__top { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; flex: none; }
+  .menu__top .hdr__icon:hover { background: var(--color-ink-raised); }
+  .menu__nav ul { list-style: none; display: grid; gap: 0.25rem; }
+  .menu__nav a {
+    display: flex; align-items: center; min-height: 56px;
+    font-family: var(--font-display); font-stretch: var(--wdth-wide); font-weight: 700;
+    font-size: var(--fs-28); line-height: 1.1; text-decoration: none;
+  }
+  .menu__nav a:hover { color: var(--color-accent-dark); }
+  .menu__contacts { display: grid; gap: var(--s-1); padding-top: var(--s-3); border-top: 1px solid var(--color-line-dark); }
+  .menu__phone { font-family: var(--font-display); font-stretch: var(--wdth-narrow); font-weight: 600; font-size: var(--fs-28); text-decoration: none; min-height: 48px; display: inline-flex; align-items: center; }
+  .menu__phone:hover { color: var(--color-accent-dark); }
+  .menu__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  .menu .link { overflow-wrap: anywhere; }
+  @media (min-width: 1200px) { .menu { display: none; } }
+</style>

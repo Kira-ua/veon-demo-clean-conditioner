@@ -1,0 +1,148 @@
+---
+// Typographic index of services (R-002): three groups, one row per service, one work photo per group (always visible).
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { FUTURE } from "../data/site";
+import cleaning from "../assets/photos/svc-cleaning.jpg";
+import repair from "../assets/photos/svc-repair.jpg";
+import install from "../assets/photos/svc-install.jpg";
+
+const groups = [
+  {
+    title: "Обслуговування",
+    img: cleaning,
+    alt: "Мийка зовнішнього блока кондиціонера під тиском",
+    items: [
+      { name: "Чистка", facts: "Фільтри, теплообмінник, дренаж, дезінфекція. Мийка Karcher під тиском, без парогенератора." },
+      { name: "Заправка", facts: "Фреон R22, R407, R410, R32 — за рекомендацією виробника." },
+    ],
+  },
+  {
+    title: "Ремонт",
+    img: repair,
+    alt: "Відкрита плата керування зовнішнього блока під час ремонту",
+    items: [
+      { name: "Ремонт", facts: "Витоки фреону, дренаж, компресор, вентилятор, електрика, реле, міжблочний кабель. Допомога в день звернення." },
+    ],
+  },
+  {
+    title: "Монтаж",
+    img: install,
+    alt: "Майстер на драбині працює із зовнішнім блоком на фасаді",
+    items: [
+      { name: "Встановлення", facts: "Настінні, мобільні, касетні, стельові, парапетні. Орієнтовно 2–4 години." },
+      { name: "Демонтаж", facts: "Знімаємо внутрішні й зовнішні блоки." },
+      { name: "Прокладка траси", facts: "Мінімум 3 метри. Можна приховано, у штробі." },
+    ],
+  },
+];
+---
+<Section id="services" rec="R-002" class="section services">
+  <div class="container">
+    <h2 class="h2 services__title">Послуги: від фільтра до траси</h2>
+
+    <div class="index">
+      {groups.map((g) => (
+        <div class="index__group">
+          <div class="index__ghead">
+            <span class="index__gphoto">
+              <Image src={g.img} alt={g.alt} widths={[120, 240]} sizes="120px" format="webp" quality={72} loading="lazy" />
+            </span>
+            <h3 class="index__gname">{g.title}</h3>
+          </div>
+          <ul class="index__list">
+            {g.items.map((s) => (
+              <li class="svc">
+                <h4 class="svc__name">{s.name}</h4>
+                <p class="svc__facts">{s.facts}</p>
+                <FutureLink class="svc__more" note={FUTURE}>Детальніше</FutureLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <a class="index__biz" href="#business" data-rec="R-012">
+        <span>Для бізнесу: вентиляція й теплові насоси</span>
+        <Icon name="arrow-right" />
+      </a>
+    </div>
+
+    <div class="services__cta">
+      <CallButton />
+      <p class="muted">Не впевнені, що саме потрібно? Розкажіть по телефону — підкажемо.</p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .services__title { margin-bottom: var(--s-6); }
+  .index { display: grid; gap: var(--s-6); }
+  .index__group { display: grid; gap: var(--s-1); }
+  .index__gname {
+    font-family: var(--font-display); font-stretch: var(--wdth-narrow); font-weight: 600;
+    font-size: var(--fs-28); line-height: 1.1; color: var(--color-muted);
+  }
+  /* One work photo per group, next to the group name: visible without hover, on every width */
+  .index__ghead > .index__gname { min-width: 0; }
+  .index__ghead { display: flex; align-items: flex-end; gap: var(--s-2); padding-bottom: var(--s-1); }
+  .index__gphoto {
+    flex: none; width: 6rem; aspect-ratio: 4 / 5; overflow: hidden;
+    border-radius: var(--radius-photo); background: var(--color-surface);
+  }
+  .index__gphoto :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 900px) { .index__gphoto { width: 7.5rem; } }
+  .index__list { list-style: none; border-top: 2px solid var(--color-ink); }
+  .svc {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .svc__name {
+    font-family: var(--font-display); font-stretch: var(--wdth-wide); font-weight: 700;
+    font-size: var(--fs-service); line-height: var(--lh-display);
+    overflow-wrap: normal;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .svc__facts { max-width: 52ch; }
+  @media (max-width: 599px) { .svc__name { font-stretch: 100%; } }
+  :global(.svc__more) { justify-self: start; }
+  @media (min-width: 900px) { :global(.svc__more) { grid-column: 3; } }
+
+  .index__biz {
+    display: inline-flex; align-items: center; gap: 0.75rem; justify-self: start; min-height: 48px;
+    font-family: var(--font-display); font-stretch: 100%; font-weight: 700; font-size: var(--fs-22);
+    color: var(--color-link); text-decoration: none;
+  }
+  .index__biz span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .index__biz svg { width: 1.5rem; height: 1.5rem; flex: none; transition: transform var(--dur-fast) var(--ease-out); }
+  .index__biz:hover { color: var(--color-ink); }
+  .index__biz:hover svg { transform: translateX(4px); }
+
+  .services__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-6); }
+
+  @media (min-width: 900px) {
+    .index__group { gap: var(--s-2); }
+    .svc {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 7.5rem;
+      column-gap: var(--gutter);
+      align-items: baseline;
+      padding-right: 0;
+    }
+  }
+
+  /* Motion 4: hover / focus on a row — the name shifts (only with a real pointer) */
+  @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+    .svc:hover .svc__name, .svc:focus-within .svc__name { transform: translateX(8px); }
+    .svc:hover :global(.svc__more), .svc:focus-within :global(.svc__more) { color: var(--color-ink); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc:hover .svc__name, .svc:focus-within .svc__name { transform: none; }
+    .index__biz:hover svg { transform: none; }
+  }
+</style>

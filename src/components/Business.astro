@@ -1,0 +1,83 @@
+---
+// «Для бізнесу»: the top of the path — roofs, kitchens, commercial sites (business_lines[2,3]; R-012).
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, FUTURE } from "../data/site";
+import kitchen from "../assets/photos/business-kitchen.jpg";
+const objects = ["житлові будинки", "кафе", "ресторани", "торгові центри", "супермаркети", "виробництва"];
+const p1 = contacts.phones[0];
+---
+<Section id="business" rec="R-012" class="section business on-dark">
+  <div class="business__grid">
+    <div class="business__body">
+      <h2 class="h2">Для бізнесу: вентиляція і теплові насоси</h2>
+      <div class="business__block">
+        <h3>Обслуговування вентиляції</h3>
+        <ul class="business__objects">
+          {objects.map((o) => <li>{o}</li>)}
+        </ul>
+      </div>
+      <div class="business__block">
+        <h3>Теплові насоси</h3>
+        <p class="muted">Обслуговуємо теплові насоси повітря–вода.</p>
+      </div>
+      <div class="business__actions">
+        <a class="btn btn--lg btn--ice" href={contacts.email.href} data-rec="R-012">
+          <Icon name="mail" /><span>Написати на e-mail</span>
+        </a>
+        <a class="business__phone" href={p1.href} data-rec="R-001" data-call>або подзвонити {p1.label}</a>
+      </div>
+      <p class="business__more">
+        <FutureLink note={FUTURE}>Вентиляція детальніше</FutureLink>
+        <FutureLink note={FUTURE}>Теплові насоси детальніше</FutureLink>
+      </p>
+    </div>
+    <figure class="business__photo">
+      <Image src={kitchen} alt="Майстер у захисному комбінезоні чистить вентиляційний короб на кухні закладу" widths={[480, 800, 1306]} sizes="(min-width: 1024px) 58vw, 100vw" format="webp" quality={76} loading="lazy" />
+      <figcaption>Кухня ресторану</figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .business__grid {
+    --ml: max(max(var(--space), var(--trace-w)), calc((100% - var(--container)) / 2));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-6);
+    padding-inline: var(--space);
+  }
+  .business__body { display: grid; gap: var(--s-4); align-content: start; }
+  .business__body > :global(.h2) { font-size: clamp(2rem, 1.2rem + 2.2vw, 2.75rem); }
+  .business__block { display: grid; gap: var(--s-1); }
+  .business__block h3 { font-family: var(--font-display); font-stretch: var(--wdth-wide); font-weight: 700; font-size: var(--fs-22); line-height: 1.15; }
+  .business__objects { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .business__objects li { padding: 0.35rem 0.75rem; border: 1px solid var(--color-line-dark); border-radius: var(--radius); font-size: var(--fs-16); }
+  .business__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); }
+  .business__phone {
+    display: inline-flex; align-items: center; min-height: 44px; font-weight: 700;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em;
+  }
+  .business__phone:hover { color: var(--color-accent-dark); text-decoration-thickness: 2px; }
+  .business__more { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+  .business__photo { margin: 0; display: grid; gap: 0.5rem; }
+  .business__photo :global(img) { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-photo); }
+  .business__photo figcaption { font-size: var(--fs-14); color: var(--color-on-dark-muted); }
+
+  @media (min-width: 1024px) {
+    .business__grid {
+      padding-inline: 0;
+      grid-template-columns: var(--ml) minmax(0, 5fr) var(--s-6) minmax(0, 7fr);
+      align-items: center;
+      column-gap: 0;
+    }
+    .business__body { grid-column: 2; }
+    .business__photo { grid-column: 4; }
+    .business__photo :global(img) { border-radius: var(--radius-photo) 0 0 var(--radius-photo); aspect-ratio: 4 / 3; }
+  }
+  @media (min-width: 1600px) {
+    .business__photo :global(img) { aspect-ratio: 16 / 9; }
+  }
+</style>

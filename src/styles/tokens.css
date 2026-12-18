@@ -1,0 +1,136 @@
+/* Hallmark · shape: path-index · genre: modern-minimal · theme: custom · job: hire · idea: "Від кімнати до даху — сторінка йде шляхом спліт-системи, кожен крок доведено реальним фото роботи на цій висоті" · vibe: "інженерний, чесний, київський, впевнений"
+ * paper: #E9E7E2 (hero #1E0B4B) · accent: #1A6BE0 · display: Science Gothic · body: Mulish · hero: фіолетове поле, H1 на всю ширину, три фото-вікна сходинками вгору, кнопка дзвінка · nav: 6 якорів + телефон, «траса» ≥1200, нижня панель дзвінка <768 · footer: фіолетовий, wordmark, послуги FutureLink, контакти · imagery: client photos · signature: фото робіт сходинками від квартири до даху
+ * axes: dark/grotesk-heavy/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: P, the page argues by facts only (no prices, no reviews); the honest price block and the height steps carry the argument instead of slogans */
+/* Hallmark · waive 39b · call buttons are 56px and symptom buttons 72px by the concept · the phone call is the only conversion here and the symptom helper is tapped with a thumb on the street */
+/* Hallmark · waive 71 · service index rows put the name beside its facts on one baseline · the index reads across a row, so the name belongs to its own row rather than to the gap above */
+/* Hallmark · waive 77 · the price block is set on eight columns on purpose and contacts carry two big phone numbers · the concept narrows price to one honest statement read in five seconds */
+/* Hallmark · waive 44c · at 1440 the three photo windows step up to the right of the H1, so their centre sits 157px off the text block · the concept signature is the stair from flat to roof, an aligned centre would flatten the climb */
+/* Hallmark · dismissed 59 · nine content blocks follow the split-system path from room to roof in design/concept.md, the footer is the tenth */
+/* Hallmark · dismissed F4 · .btn is the call on concrete, .btn--ice is the same call on the ink field; one action, two grounds */
+/* Client design tokens from design/concept.md (veon-concept). Clean Conditioner. */
+
+@font-face {
+  font-family: "Science Gothic";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 50% 200%;
+  font-display: swap;
+  src: url("/fonts/science-gothic-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Science Gothic";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 50% 200%;
+  font-display: swap;
+  src: url("/fonts/science-gothic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Mulish";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/fonts/mulish-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Mulish";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/fonts/mulish-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric fallbacks: keep the line boxes close while the woff2 loads (CLS). */
+@font-face {
+  font-family: "Science Gothic Fallback";
+  src: local("Arial");
+  size-adjust: 112%;
+  ascent-override: 88%;
+  descent-override: 22%;
+}
+@font-face {
+  font-family: "Mulish Fallback";
+  src: local("Arial");
+  size-adjust: 103%;
+  ascent-override: 98%;
+  descent-override: 24%;
+}
+
+:root {
+  /* Colour roles */
+  --color-ink: #1E0B4B;            /* фіолетове чорнило: тёмные поля, текст */
+  --color-bg: #E9E7E2;             /* київський бетон */
+  --color-surface: #F6F5F1;
+  --color-text: #1E0B4B;
+  --color-muted: #5B5570;
+  --color-accent: #1A6BE0;         /* только действие: звонок */
+  --color-accent-ink: #FCFBFF;     /* текст на кнопке звонка (тонированный белый) */
+  --color-link: #1659C4;           /* ссылки на светлом, hover кнопки звонка */
+  --color-accent-dark: #BFE0FF;    /* «лід»: кнопка на фиолетовом */
+  --color-accent-dark-hover: #F6F5F1;
+  --color-on-dark: #E9E7E2;
+  --color-on-dark-muted: #B7B0CC;
+  --color-line: #C9C5D4;
+  --color-line-dark: #3A2A68;
+  --color-ink-raised: #2A1760;     /* ступень светлее чернила: меню, поля на тёмном */
+
+  /* Type */
+  --font-display: "Science Gothic", "Science Gothic Fallback", system-ui, sans-serif;
+  --font-body: "Mulish", "Mulish Fallback", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-22: 1.375rem;
+  --fs-28: 1.75rem;
+  --fs-40: 2.5rem;
+  --fs-56: 3.5rem;
+  --fs-h1: clamp(2.375rem, 0.9rem + 5.2vw, 5.25rem);
+  --fs-h2: clamp(2rem, 1.2rem + 3vw, 3.5rem);
+  --fs-service: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --lh-display: 1.05;
+  --lh-text: 1.55;
+  --wdth-wide: 120%;
+  --wdth-narrow: 75%;
+
+  /* Space (8 px rhythm) */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-6: 3rem;
+  --s-10: 5rem;
+  --s-16: 8rem;
+  --space: 1.5rem;                 /* поле контейнера: 24 px (390) → 48 px (≥1024) */
+  --section-y: var(--s-10);
+  --container: 1280px;
+  --gutter: 1.5rem;
+  --trace-w: 0px;                  /* левое поле под «трасу» (≥1200) */
+  --header-h: 64px;
+  --callbar-h: 0px;
+
+  /* Shape and motion */
+  --radius: 4px;
+  --radius-photo: 2px;
+  --ring: 3px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 200ms;
+  --dur-ui: 240ms;
+}
+
+@media (min-width: 768px) {
+  :root { --space: 2rem; --header-h: 72px; }
+}
+@media (min-width: 1024px) {
+  :root { --space: 3rem; --section-y: var(--s-16); }
+}
+@media (min-width: 1200px) {
+  :root { --trace-w: 9.5rem; }
+}
+@media (max-width: 767px) {
+  :root { --callbar-h: 4.25rem; }
+}

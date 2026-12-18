@@ -1,0 +1,26 @@
+---
+// «Моя марка?»: a typographic wall of names, no logos (C-009). One colour, rhythm by spacing.
+import Section from "./Section.astro";
+const brands = ["Gree", "Cooper&Hunter", "Idea", "Midea", "Mitsubishi", "Mitsubishi Electric", "Daikin", "Osaka", "LG", "Samsung", "Dekker", "McQuay", "Carrier", "Fujitsu"];
+---
+<Section id="brands" class="section brands">
+  <div class="container">
+    <h2 class="h2 brands__title">Gree, Daikin, Mitsubishi, LG та ще десять марок</h2>
+    <ul class="brands__wall" lang="en">
+      {brands.map((b) => <li>{b}</li>)}
+    </ul>
+    <p class="brands__more">та інші — назвіть свою марку під час дзвінка.</p>
+  </div>
+</Section>
+
+<style>
+  .brands { background: var(--color-surface); }
+  .brands__title { margin-bottom: var(--s-4); }
+  .brands__wall {
+    list-style: none; display: flex; flex-wrap: wrap; gap: 0.3em 0.9em;
+    font-family: var(--font-display); font-stretch: var(--wdth-narrow); font-weight: 600;
+    font-size: clamp(1.75rem, 1rem + 3.4vw, 3.5rem); line-height: 1.1; color: var(--color-ink);
+  }
+  .brands__wall li { overflow-wrap: anywhere; }
+  .brands__more { margin-top: var(--s-3); font-size: var(--fs-18); color: var(--color-muted); }
+</style>

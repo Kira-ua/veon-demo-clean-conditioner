@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Trace from "../components/Trace.astro";
+import CallBar from "../components/CallBar.astro";
+import Problem from "../components/Problem.astro";
+import Services from "../components/Services.astro";
+import Cleaning from "../components/Cleaning.astro";
+import Price from "../components/Price.astro";
+import Guarantee from "../components/Guarantee.astro";
+import Brands from "../components/Brands.astro";
+import Business from "../components/Business.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+
+const title = "Обслуговування кондиціонерів у Києві | Clean Conditioner";
+const description = "Чистка, заправка, ремонт і встановлення кондиціонерів по всьому Києву. Вентиляція й теплові насоси для бізнесу. Пн–Нд 8:00–21:00, (063) 682 11 92.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  name: "Clean Conditioner",
+  telephone: ["+380636821192", "+380509320389"],
+  email: "pro.sv.kiev@gmail.com",
+  address: { "@type": "PostalAddress", streetAddress: "Оболонська набережна, 15", addressLocality: "Київ", addressCountry: "UA" },
+  openingHours: "Mo-Su 08:00-21:00",
+  areaServed: { "@type": "City", name: "Київ" },
+};
+---
+<Base lang="uk" title={title} description={description} jsonLd={jsonLd}>
+  <Header slot="header" />
+  <Trace />
+  <Hero />
+  <Problem />
+  <Services />
+  <Cleaning />
+  <Price />
+  <Guarantee />
+  <Brands />
+  <Business />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

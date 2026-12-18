@@ -1,0 +1,59 @@
+---
+import Wordmark from "./Wordmark.astro";
+import FutureLink from "./FutureLink.astro";
+import Messengers from "./Messengers.astro";
+import { contacts, FUTURE } from "../data/site";
+const services = ["Чистка", "Заправка", "Ремонт", "Встановлення", "Демонтаж", "Прокладка траси", "Вентиляція", "Теплові насоси"];
+---
+<footer class="ftr on-dark">
+  <div class="container ftr__grid">
+    <div class="ftr__brand">
+      <Wordmark />
+      <p class="muted">Обслуговування кондиціонерів, вентиляції й теплових насосів у Києві.</p>
+    </div>
+    <nav class="ftr__col" aria-label="Послуги">
+      <h2>Послуги</h2>
+      <ul>{services.map((s) => <li><FutureLink note={FUTURE}>{s}</FutureLink></li>)}</ul>
+    </nav>
+    <div class="ftr__col">
+      <h2>Компанія</h2>
+      <ul>
+        <li><FutureLink note={FUTURE}>Про компанію</FutureLink></li>
+        <li><FutureLink note={FUTURE}><span lang="ru">Русская версия</span></FutureLink></li>
+      </ul>
+    </div>
+    <div class="ftr__col">
+      <h2>Контакти</h2>
+      <ul>
+        {contacts.phones.map((p) => <li><a href={p.href} data-call>{p.label}</a>{" "}</li>)}
+        <li><a href={contacts.email.href}>{contacts.email.label}</a></li>
+        <li class="muted">{contacts.hours}</li>
+        <li class="muted">{contacts.address}</li>
+      </ul>
+      <Messengers />
+    </div>
+  </div>
+  <div class="container ftr__bottom">
+    <p class="muted">© 2013–2026 Clean Conditioner</p>
+  </div>
+</footer>
+
+<style>
+  .ftr { padding-block: var(--s-10) calc(var(--s-4) + var(--callbar-h)); }
+  .ftr__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .ftr__brand { display: grid; gap: var(--s-2); align-content: start; max-width: 32ch; }
+  .ftr__col { display: grid; gap: var(--s-2); align-content: start; }
+  .ftr__col h2 { text-wrap: balance; font-size: var(--fs-14); font-weight: 700; color: var(--color-on-dark-muted); }
+  .ftr__col ul { list-style: none; display: grid; gap: 0; }
+  .ftr__col li { display: flex; align-items: center; min-height: 40px; overflow-wrap: anywhere; }
+  .ftr__col a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .ftr__col a:hover { text-decoration: underline; text-underline-offset: 0.2em; color: var(--color-accent-dark); }
+  .ftr__col :global(.future-link) { min-height: 40px; }
+  .ftr__bottom { margin-top: var(--s-6); padding-top: var(--s-3); border-top: 1px solid var(--color-line-dark); font-size: var(--fs-14); }
+  @media (min-width: 768px) {
+    .ftr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .ftr__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--gutter); }
+  }
+</style>

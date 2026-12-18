@@ -1,0 +1,73 @@
+---
+// «Що входить у чистку»: the inside of the indoor unit — dark, slow block after the fast index (C-010, products_services[0]).
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import CallButton from "./CallButton.astro";
+import wash from "../assets/photos/cleaning-wash.jpg";
+
+const steps = [
+  { t: "Фільтри", d: "Чистимо фільтри внутрішнього блока." },
+  { t: "Теплообмінник", d: "Промиваємо теплообмінник, на якому осідає пил." },
+  { t: "Дренаж", d: "Прочищаємо дренаж, щоб конденсат ішов назовні, а не в кімнату." },
+  { t: "Дезінфекція", d: "Обробляємо блок сертифікованими засобами." },
+  { t: "Мийка Karcher", d: "Миємо високим тиском апаратом Karcher. Парогенератором не користуємося." },
+];
+---
+<Section id="cleaning" class="section cleaning on-dark">
+  <div class="container cleaning__grid">
+    <figure class="cleaning__photo">
+      <Image src={wash} alt="Мийка зовнішнього блока кондиціонера під тиском" widths={[360, 560, 750]} sizes="(min-width: 1024px) 40vw, 100vw" format="webp" quality={76} loading="lazy" />
+      <figcaption>Мийка під тиском, без парогенератора</figcaption>
+    </figure>
+
+    <div class="cleaning__body">
+      <h2 class="h2">Що входить у чистку</h2>
+      <ol class="cleaning__steps">
+        {steps.map((s, i) => (
+          <li data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <span class="cleaning__n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>{s.t}</h3>
+              <p class="muted">{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="cleaning__notes">
+        <p>Глибока мийка — окрема послуга, її оплачують окремо.</p>
+        <p>Працюємо на будь-якій висоті: у квартирі, на фасаді, на даху.</p>
+      </div>
+      <CallButton tone="dark" />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .cleaning__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .cleaning__photo { margin: 0; display: grid; gap: 0.5rem; }
+  .cleaning__photo :global(img) { width: 100%; height: auto; border-radius: var(--radius-photo); aspect-ratio: 4 / 5; object-fit: cover; max-height: 70svh; }
+  .cleaning__photo figcaption { font-size: var(--fs-14); color: var(--color-on-dark-muted); }
+  .cleaning__body { display: grid; gap: var(--s-4); align-content: start; }
+  .cleaning__steps { list-style: none; display: grid; border-top: 1px solid var(--color-line-dark); }
+  .cleaning__steps li {
+    display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--s-2);
+    padding-block: var(--s-3); border-bottom: 1px solid var(--color-line-dark);
+  }
+  .cleaning__n {
+    font-family: var(--font-display); font-stretch: var(--wdth-narrow); font-weight: 600;
+    font-size: var(--fs-28); line-height: 1; color: var(--color-accent-dark);
+  }
+  .cleaning__steps h3 {
+    font-family: var(--font-display); font-stretch: var(--wdth-wide); font-weight: 700;
+    font-size: var(--fs-22); line-height: 1.15; margin-bottom: 0.25rem;
+  }
+  .cleaning__notes { display: grid; gap: var(--s-1); font-size: var(--fs-18); }
+  .cleaning__notes p:first-child { font-weight: 700; }
+
+  @media (min-width: 1024px) {
+    .cleaning__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .cleaning__photo { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + var(--s-4)); }
+    .cleaning__body { grid-column: 6 / -1; padding-left: var(--s-3); }
+    .cleaning__steps h3 { font-size: var(--fs-28); }
+  }
+</style>

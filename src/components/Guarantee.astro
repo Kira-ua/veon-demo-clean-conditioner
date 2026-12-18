@@ -1,0 +1,94 @@
+---
+// Guarantee and timing: a real comparison by service (C-006, C-007, C-008, C-003; R-008).
+import Section from "./Section.astro";
+const rows = [
+  { s: "Ремонт", when: "у день звернення", g: "від 1 до 3 місяців або до кінця сезону" },
+  { s: "Встановлення", when: "2–4 години", g: "на виконані роботи" },
+  { s: "Заправка", when: null, g: "на виконані роботи" },
+  { s: "Обслуговування", when: "відразу після замовлення", g: "умови уточнюйте під час дзвінка" },
+];
+---
+<Section id="guarantee" rec="R-008" class="section guarantee">
+  <div class="container">
+    <div class="guarantee__head">
+      <h2 class="h2 guarantee__title">Гарантія на ремонт: від 1 до 3 місяців або до кінця сезону</h2>
+      <p class="guarantee__exp"><span class="guarantee__exp-pre">Понад</span> <span class="guarantee__exp-num">10</span> <span class="guarantee__exp-post">років досвіду</span></p>
+    </div>
+    <table class="gt">
+      <caption class="visually-hidden">Терміни виконання і гарантія за послугами</caption>
+      <thead>
+        <tr><th scope="col">Послуга</th><th scope="col">Коли</th><th scope="col">Гарантія</th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.s}</th>
+            {r.when
+              ? <td data-label="Коли" class="gt__when">{r.when}</td>
+              : <td class="gt__when gt__when--none"><span class="visually-hidden">термін не вказано</span></td>}
+            <td data-label="Гарантія">{r.g}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Section>
+
+<style>
+  .guarantee__title { margin-bottom: var(--s-6); }
+  .gt { width: 100%; border-collapse: collapse; text-align: start; }
+  .gt thead { display: none; }
+  .gt tr { display: grid; gap: 0.25rem; padding: var(--s-3); border-radius: var(--radius); }
+  .gt tbody tr:nth-child(odd) { background: var(--color-surface); }
+  .gt th[scope="row"] {
+    text-align: start;
+    font-family: var(--font-display); font-stretch: var(--wdth-wide); font-weight: 700; font-size: var(--fs-22); line-height: 1.15;
+  }
+  .gt td { display: grid; gap: 0.125rem; }
+  .gt td::before { content: attr(data-label); font-size: var(--fs-14); color: var(--color-muted); }
+  .gt__when {
+    font-family: var(--font-display); font-stretch: var(--wdth-narrow); font-weight: 600;
+    font-size: var(--fs-28); line-height: 1.1;
+  }
+  .gt__when::before { font-family: var(--font-body); font-stretch: 100%; font-weight: 400; }
+  /* No term on the site for this service (C-007): no cell on mobile, an empty aligned cell in the table */
+  .gt td.gt__when--none { display: none; }
+
+  .guarantee__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .guarantee__head .guarantee__title { margin-bottom: 0; }
+  /* Experience (C-003) as the accent of the section: the number 10 in the display face */
+  .guarantee__exp {
+    display: grid; justify-items: start; align-content: start;
+    font-family: var(--font-display); font-weight: 600; line-height: 1; color: var(--color-ink);
+  }
+  .guarantee__exp-pre, .guarantee__exp-post {
+    font-stretch: var(--wdth-narrow); font-size: var(--fs-28); line-height: 1.1;
+  }
+  .guarantee__exp-num {
+    font-stretch: var(--wdth-wide); font-weight: 700;
+    font-size: clamp(5rem, 3rem + 8vw, 9rem); line-height: 0.9; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 768px) {
+    .gt thead { display: table-header-group; }
+    .gt { table-layout: fixed; }
+    .gt tr { display: table-row; }
+    .gt th, .gt td { display: table-cell; padding: var(--s-3); vertical-align: baseline; }
+    .gt td::before { display: none; }
+    .gt td.gt__when--none { display: table-cell; }
+    .gt thead th { font-size: var(--fs-14); font-weight: 700; color: var(--color-muted); text-align: start; padding-block: 0 var(--s-1); }
+    .gt thead th:nth-child(1) { width: 32%; }
+    .gt thead th:nth-child(2) { width: 33%; }
+    .gt th[scope="row"] { font-size: var(--fs-22); }
+    .gt__when { font-size: var(--fs-28); }
+    .gt tbody tr:nth-child(odd) th { border-radius: var(--radius) 0 0 var(--radius); }
+    .gt tbody tr:nth-child(odd) td:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+  }
+  @media (min-width: 1024px) {
+    .guarantee__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .guarantee__head .guarantee__title { grid-column: 1 / span 8; }
+    .guarantee__exp { grid-column: 9 / -1; justify-self: end; }
+    .gt th[scope="row"] { font-size: var(--fs-28); }
+    .gt__when { font-size: 2rem; }
+  }
+</style>
